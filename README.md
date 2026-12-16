@@ -41,7 +41,7 @@ to build first. That's the whole onboarding.
 
 ## Run it locally
 
-Needs **Node 20+**, **pnpm**, **Docker**.
+Needs **Node 22.24+**, **pnpm**, **Docker**.
 
 **The short way:** open the project in your AI assistant and say *"set it up"* (or `/setup` in
 Claude Code). It does everything below, in order, including the secrets ordering trap.
