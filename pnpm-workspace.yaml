@@ -19,7 +19,7 @@ catalog:
   dependency-cruiser: 16.10.4
 
   # Next / Payload core
-  next: 15.4.11
+  next: 16.5.2
   payload: 3.81.0
 
   # Payload packages (keep all on the same version)

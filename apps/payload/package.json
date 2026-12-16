@@ -48,7 +48,7 @@
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.7.2",
     "@eslint/js": "9.39.4",
-    "@next/eslint-plugin-next": "15.4.11",
+    "@next/eslint-plugin-next": "16.5.2",
     "@tailwindcss/postcss": "4.1.18",
     "@types/node": "22.19.19",
     "@types/react": "catalog:",
