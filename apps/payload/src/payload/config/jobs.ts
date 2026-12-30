@@ -16,8 +16,9 @@ export const jobsConfig: Config['jobs'] = {
   deleteJobOnComplete: false,
   tasks: [sendExampleTask],
   workflows: [],
-  // Only authenticated admins may trigger the run endpoint.
+  // Only authenticated admins may trigger the run endpoint. `users` accounts are
+  // open to self-registration, so a signed-in user alone is not enough.
   access: {
-    run: ({ req }) => Boolean(req.user),
+    run: ({ req }) => req.user?.collection === 'admins',
   },
 }
