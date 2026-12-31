@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { AdminWriteAccessGuard } from '@/payload/access-guards/admin-only';
 import { heroField } from '../fields/hero';
 import {
   pageContentBlock1,
@@ -24,6 +25,7 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'slug',
   },
   access: {
+    ...AdminWriteAccessGuard,
     read: () => true,
   },
   fields: [

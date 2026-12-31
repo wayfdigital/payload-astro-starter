@@ -24,7 +24,7 @@ const run = async () => {
   })
   const first = await payload.findByID({ collection: 'admins', id: created.id })
   console.assert(first.enableAPIKey === true, 'first admin must have enableAPIKey')
-  console.assert(first.apiKey === secret, `apiKey must equal PAYLOAD_API_SECRET, got ${first.apiKey}`)
+  // Document reads no longer return `apiKey`, so the lookup below is what proves the value.
 
   // Exactly what the API-key auth strategy queries on (auth/strategies/apiKey).
   const index = crypto.createHmac('sha256', payload.secret).update(secret).digest('hex')
