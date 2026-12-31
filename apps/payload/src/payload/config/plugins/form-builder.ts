@@ -2,6 +2,7 @@ import { PayloadRequest, Plugin } from 'payload'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { revalidateTag } from 'next/cache'
 import { z } from 'zod'
+import { AdminWriteAccessGuard, adminOnly } from '@/payload/access-guards/admin-only'
 import {
   formRecaptchaSchema,
   recaptchaSiblingSchema,
@@ -13,6 +14,7 @@ export const formBuilderPluginConfig: Plugin = formBuilderPlugin({
     payment: false,
   },
   formOverrides: {
+    access: { ...AdminWriteAccessGuard, read: () => true },
     fields: ({ defaultFields }) => [
       ...defaultFields,
       {
@@ -45,6 +47,7 @@ export const formBuilderPluginConfig: Plugin = formBuilderPlugin({
     },
   },
   formSubmissionOverrides: {
+    access: { delete: adminOnly },
     fields: ({ defaultFields }) => [
       ...defaultFields,
       {

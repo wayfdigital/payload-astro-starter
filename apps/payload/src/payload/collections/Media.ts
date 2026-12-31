@@ -1,8 +1,10 @@
 import type { CollectionConfig } from 'payload'
+import { AdminWriteAccessGuard } from '@/payload/access-guards/admin-only'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
+    ...AdminWriteAccessGuard,
     read: () => true,
   },
   fields: [

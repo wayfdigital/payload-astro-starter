@@ -1,5 +1,6 @@
 import type { Admin } from '@repo/payload-types'
 import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+import { AdminOnlyAccessGuard } from '@/payload/access-guards/admin-only'
 
 // No admin is seeded — a fresh DB shows /admin's "create first user" screen.
 // That first admin gets its API key pinned to PAYLOAD_API_SECRET so Astro
@@ -25,6 +26,7 @@ const pinApiKeyToFirstAdmin: CollectionAfterChangeHook<Admin> = async ({ doc, op
 
 export const Admins: CollectionConfig = {
   slug: 'admins',
+  access: AdminOnlyAccessGuard,
   admin: {
     useAsTitle: 'email',
   },
