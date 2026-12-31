@@ -38,7 +38,7 @@ export const formBuilderPluginConfig: Plugin = formBuilderPlugin({
           const formDoc: unknown = doc
           const parsed = z.object({ title: z.string() }).safeParse(formDoc)
           if (parsed.success) {
-            revalidateTag(`form-${parsed.data.title}`)
+            revalidateTag(`form-${parsed.data.title}`, { expire: 0 })
           }
         },
       ],
